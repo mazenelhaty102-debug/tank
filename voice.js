@@ -27,6 +27,12 @@ function tokens(text){
     let v=NUM[n],and=false;
     if(v===undefined&&/^(و|ب)/.test(n)&&NUM[n.slice(1)]!==undefined){v=NUM[n.slice(1)];and=n[0]==='و'}
     out.push({w,n,v,and})});
+  // iPhone dictation writes "خمستاشر" as "خمسة 10" or "خمسة وعشر": join them back into 15
+  for(let i=0;i<out.length-1;i++){
+    const u=out[i];if(!(u.v>=1&&u.v<=9&&Number.isInteger(u.v))||/[a-z]/.test(u.n))continue;
+    const j=out[i+1].n==='و'?i+2:i+1;
+    if(out[j]&&/^و?(10|عشر|عشره)$/.test(out[j].n))out.splice(i,j-i+1,{w:String(10+u.v),n:String(10+u.v),v:10+u.v,and:u.and});
+  }
   return out;
 }
 function amounts(tk){
