@@ -1,4 +1,4 @@
-const C='tank-v15';
+const C='tank-v16';
 const FILES=['./','index.html','style.css','app.js','voice.js','wealth.js','gameya.js','zakat.js','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(FILES))));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x))))));
